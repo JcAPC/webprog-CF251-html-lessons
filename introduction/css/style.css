@@ -2161,3 +2161,47 @@ a.hobby-chip {
 @media (prefers-reduced-motion: reduce) {
   .game-scan, .hud-corner, .rec-dot { animation: none; }
 }
+
+/* Hobby tabs */
+button.hobby-chip {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hobby-panel {
+  display: none;
+}
+
+.hobby-panel.active {
+  display: block;
+  animation: panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hobby-soon {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 1.2rem;
+  background: var(--surface-2);
+}
+
+.hobby-soon i {
+  font-size: 2.4rem;
+  color: var(--accent);
+}
+
+.hobby-soon h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0.6rem 0 0.4rem;
+}
+
+.hobby-soon p {
+  color: var(--muted);
+  margin: 0;
+}

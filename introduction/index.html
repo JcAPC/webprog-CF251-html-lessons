@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -299,13 +299,14 @@
     <section id="hobbies" class="card shadow-sm mb-4 hobby-card">
       <div class="card-body p-4 p-lg-5">
         <h2 class="section-title">Hobbies &amp; Interests</h2>
-        <div class="hobby-also">
-          <span class="hobby-chip active"><i class="bi bi-car-front-fill"></i> Driving</span>
-          <a class="hobby-chip" href="#gaming"><i class="bi bi-controller"></i> Gaming</a>
-          <span class="hobby-chip"><i class="bi bi-trophy-fill"></i> Badminton</span>
-          <span class="hobby-chip"><i class="bi bi-camera-reels-fill"></i> Cinematography</span>
+        <div class="hobby-also" role="tablist">
+          <button class="hobby-chip active" data-hobby="driving" role="tab" aria-selected="true"><i class="bi bi-car-front-fill"></i> Driving</button>
+          <button class="hobby-chip" data-hobby="gaming" role="tab" aria-selected="false"><i class="bi bi-controller"></i> Gaming</button>
+          <button class="hobby-chip" data-hobby="badminton" role="tab" aria-selected="false"><i class="bi bi-trophy-fill"></i> Badminton</button>
+          <button class="hobby-chip" data-hobby="cinematography" role="tab" aria-selected="false"><i class="bi bi-camera-reels-fill"></i> Cinematography</button>
         </div>
 
+        <div class="hobby-panel active" data-panel="driving" role="tabpanel">
         <div class="drive">
           <div class="drive-intro">
             <span class="drive-kicker"><i class="bi bi-speedometer2"></i> Main hobby</span>
@@ -349,8 +350,10 @@
             </div>
           </article>
         </div>
+        </div>
 
-        <div class="game" id="gaming">
+        <div class="hobby-panel" data-panel="gaming" role="tabpanel">
+        <div class="game" id="gaming" style="margin-top:0">
           <div class="game-scan" aria-hidden="true"></div>
           <div class="game-grid">
             <div class="game-info">
@@ -384,6 +387,15 @@
               </div>
             </div>
           </div>
+        </div>
+        </div>
+
+        <div class="hobby-panel" data-panel="badminton" role="tabpanel">
+          <div class="hobby-soon"><i class="bi bi-trophy-fill"></i><h3>Badminton</h3><p>Quick rallies and smashes with friends. More on this soon.</p></div>
+        </div>
+
+        <div class="hobby-panel" data-panel="cinematography" role="tabpanel">
+          <div class="hobby-soon"><i class="bi bi-camera-reels-fill"></i><h3>Cinematography</h3><p>Capturing shots and short clips from my trips. More on this soon.</p></div>
         </div>
       </div>
     </section>
@@ -447,5 +459,6 @@
   <script src="js/music.js?v=2"></script>
   <script src="js/gallery.js?v=2"></script>
   <script src="js/trips.js?v=3"></script>
+  <script src="js/hobbies.js?v=1"></script>
 </body>
 </html>
