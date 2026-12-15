@@ -178,49 +178,26 @@ footer {
   min-width: 0;
 }
 
-/* Hero cutout collage */
-.hero-collage {
-  position: relative;
-  height: 400px;
-  max-width: 640px;
-  margin-left: auto;
+/* Hero photo: cutout of me and my car */
+.hero-photo {
   margin-bottom: -3rem;
+  text-align: right;
 }
 
-.hero-collage .cut {
-  position: absolute;
-  bottom: 0;
-  width: auto;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(255, 90, 31, 0.25));
-  transition: transform 0.3s ease, filter 0.3s ease;
+.hero-photo img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 90, 31, 0.3));
   -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 9%);
   mask-image: linear-gradient(to top, transparent 0%, #000 9%);
+  transition: transform 0.3s ease;
 }
 
-.hero-collage .cut:hover {
-  transform: translateY(-8px) scale(1.03);
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 26px rgba(255, 90, 31, 0.55));
-  z-index: 10;
+.hero-photo img:hover {
+  transform: translateY(-6px);
 }
-
-.cut-1 { height: 380px; left: 0;    z-index: 2; transform-origin: bottom; }
-.cut-2 { height: 380px; right: 0;   z-index: 2; }
-.cut-4 { height: 230px; left: 30%;  bottom: 150px !important; z-index: 1; opacity: 0.95; }
-.cut-3 { height: 250px; left: 50%;  margin-left: -165px; z-index: 3; }
 
 @media (max-width: 991.98px) {
-  .hero-collage {
-    height: 300px;
-    margin: 0 auto -3rem;
-  }
-  .cut-1, .cut-2 { height: 280px; }
-  .cut-4 { height: 170px; bottom: 110px !important; }
-  .cut-3 { height: 185px; margin-left: -122px; }
-}
-
-@media (max-width: 575.98px) {
-  .hero-collage { height: 220px; }
-  .cut-1, .cut-2 { height: 200px; }
-  .cut-4 { height: 120px; bottom: 80px !important; }
-  .cut-3 { height: 135px; margin-left: -90px; }
+  .hero-photo { text-align: center; }
 }
