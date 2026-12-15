@@ -193,8 +193,8 @@ footer {
   width: auto;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(255, 90, 31, 0.25));
   transition: transform 0.3s ease, filter 0.3s ease;
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 22%);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 9%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 9%);
 }
 
 .hero-collage .cut:hover {
