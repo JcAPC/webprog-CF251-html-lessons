@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -114,29 +114,55 @@
       </div>
     </section>
 
-    <section id="education" class="card shadow-sm mb-4">
-      <div class="card-body p-4">
+    <section id="education" class="card shadow-sm mb-4 edu-card">
+      <div class="card-body p-4 p-lg-5">
         <h2 class="section-title">Education</h2>
-        <div class="table-responsive">
-          <table class="table table-striped table-bordered align-middle mb-0">
-            <thead class="table-dark">
-              <tr><th style="width: 25%;">Field</th><th>Details</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="fw-semibold">School</td>
-                <td><a href="https://www.apc.edu.ph" target="_blank">Asia Pacific College</a>, Makati</td>
-              </tr>
-              <tr>
-                <td class="fw-semibold">Course</td>
-                <td>BSCS-SS (Bachelor of Science in Computer Science)</td>
-              </tr>
-              <tr>
-                <td class="fw-semibold">IT Experience</td>
-                <td>Web Developer — Project: E-ksena</td>
-              </tr>
-            </tbody>
-          </table>
+        <p class="edu-intro">My journey so far, from Pampanga to Makati.</p>
+
+        <ol class="edu-timeline">
+          <li class="edu-step">
+            <span class="edu-dot"><i class="bi bi-mortarboard-fill"></i></span>
+            <div class="edu-item">
+              <span class="edu-badge done"><i class="bi bi-check2"></i> Completed</span>
+              <small>Senior High School</small>
+              <h3>Guagua National College</h3>
+              <p class="edu-place"><i class="bi bi-geo-alt-fill"></i> Guagua, Pampanga</p>
+            </div>
+          </li>
+
+          <li class="edu-step">
+            <span class="edu-dot edu-dot-live"><i class="bi bi-building-fill"></i></span>
+            <div class="edu-item edu-item-current">
+              <span class="edu-badge live"><span class="pulse"></span> Currently studying</span>
+              <small>College</small>
+              <h3><a href="https://www.apc.edu.ph" target="_blank">Asia Pacific College</a></h3>
+              <p class="edu-course">BSCS-SS · Bachelor of Science in Computer Science</p>
+              <p class="edu-place"><i class="bi bi-geo-alt-fill"></i> Makati City</p>
+            </div>
+          </li>
+
+          <li class="edu-step">
+            <span class="edu-dot"><i class="bi bi-code-slash"></i></span>
+            <div class="edu-item">
+              <span class="edu-badge exp"><i class="bi bi-briefcase-fill"></i> IT Experience</span>
+              <small>Web Developer</small>
+              <h3>Project: E-ksena</h3>
+              <p class="edu-place"><a href="#projects">See my projects <i class="bi bi-arrow-right"></i></a></p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="edu-learning">
+          <span class="edu-learning-label"><i class="bi bi-lightning-charge-fill"></i> Learning now in Web Programming</span>
+          <div class="edu-chips">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Flexbox &amp; Grid</span>
+            <span>Responsive Design</span>
+            <span>Bootstrap 5</span>
+            <span>JavaScript DOM</span>
+            <span>Vue.js</span>
+          </div>
         </div>
       </div>
     </section>

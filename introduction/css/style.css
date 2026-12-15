@@ -622,3 +622,236 @@ footer {
   .mp-info { flex: 1; min-width: 0; }
   #mp-volume { width: 100%; }
 }
+
+/* Education timeline */
+.edu-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 90, 31, 0.1), transparent 40%),
+    var(--surface);
+}
+
+.edu-intro {
+  color: var(--muted);
+  margin-top: -0.5rem;
+  margin-bottom: 2rem;
+}
+
+.edu-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+
+/* connecting line behind the dots */
+.edu-timeline::before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), rgba(255, 90, 31, 0.15));
+}
+
+.edu-step {
+  position: relative;
+}
+
+.edu-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.edu-dot-live {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 90, 31, 0.18), 0 0 24px rgba(255, 90, 31, 0.5);
+}
+
+.edu-item {
+  height: calc(100% - 64px);
+  padding: 1.2rem 1.25rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.edu-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.edu-item-current {
+  border-color: rgba(255, 90, 31, 0.5);
+  background:
+    linear-gradient(160deg, rgba(255, 90, 31, 0.12), transparent 60%),
+    var(--surface-2);
+}
+
+.edu-item small {
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--accent-soft);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.edu-item h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.edu-item h3 a {
+  color: #f2f2f2;
+  text-decoration: none;
+}
+
+.edu-item h3 a:hover {
+  color: var(--accent);
+}
+
+.edu-course {
+  font-size: 0.88rem;
+  color: #d0d0d0;
+  margin-bottom: 0.35rem;
+}
+
+.edu-place {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.edu-place a {
+  text-decoration: none;
+}
+
+.edu-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.edu-badge.done {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.edu-badge.live {
+  background: rgba(255, 90, 31, 0.15);
+  color: var(--accent-soft);
+}
+
+.edu-badge.exp {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: edu-pulse 1.6s ease-out infinite;
+}
+
+@keyframes edu-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.7); }
+  100% { box-shadow: 0 0 0 8px rgba(255, 90, 31, 0); }
+}
+
+.edu-learning {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line);
+}
+
+.edu-learning-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e6e6e6;
+  margin-bottom: 0.75rem;
+}
+
+.edu-learning-label i {
+  color: var(--accent);
+}
+
+.edu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.edu-chips span {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  color: #d8d8d8;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.edu-chips span:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Stack vertically on tablets and phones */
+@media (max-width: 991.98px) {
+  .edu-timeline {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .edu-timeline::before {
+    top: 24px;
+    bottom: 24px;
+    left: 23px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(to bottom, var(--accent), rgba(255, 90, 31, 0.15));
+  }
+
+  .edu-step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .edu-dot {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .edu-item {
+    flex: 1;
+    height: auto;
+  }
+}
