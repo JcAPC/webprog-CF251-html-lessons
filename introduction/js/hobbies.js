@@ -12,7 +12,7 @@
     panels.forEach(function (p) {
       const on = p.dataset.panel === name;
       p.classList.toggle("active", on);
-      p.querySelectorAll("video").forEach(function (v) { on ? v.play().catch(function () {}) : v.pause(); });
+      p.querySelectorAll("video:not(#reel-video)").forEach(function (v) { on ? v.play().catch(function () {}) : v.pause(); });
     });
   }
 

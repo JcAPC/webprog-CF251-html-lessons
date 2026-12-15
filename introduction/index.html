@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/style.css?v=28">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -413,7 +413,39 @@
         </div>
 
         <div class="hobby-panel" data-panel="cinematography" role="tabpanel">
-          <div class="hobby-soon"><i class="bi bi-camera-reels-fill"></i><h3>Cinematography</h3><p>Capturing shots and short clips from my trips. More on this soon.</p></div>
+          <div class="cine">
+            <div class="cine-head">
+              <span class="drive-kicker cine-kicker"><i class="bi bi-camera-reels-fill"></i> Since Grade 9</span>
+              <h3 class="drive-title">Capturing moments, <span class="cine-accent">made cinematic</span></h3>
+              <p class="drive-text">Since Grade 9, I've known I have something when it comes to filming. I just like capturing moments and making them cinematic to my eye, and maybe one day I can use them. These sample shots are my proof that I have the skills to be a filmmaker.</p>
+            </div>
+
+            <div class="reel" id="reel">
+              <div class="reel-bg" aria-hidden="true"></div>
+              <video id="reel-video" muted playsinline preload="metadata"></video>
+              <div class="reel-bars" aria-hidden="true"></div>
+              <div class="reel-grain" aria-hidden="true"></div>
+              <div class="reel-hud">
+                <span class="reel-rec"><span class="rec-dot"></span> REC</span>
+                <span class="reel-tc" id="reel-tc">00:00:00:00</span>
+              </div>
+              <div class="reel-title">
+                <span class="reel-no" id="reel-no">SHOT 01</span>
+                <span class="reel-name" id="reel-name">Waving flag</span>
+              </div>
+              <div class="reel-progress"><span id="reel-bar"></span></div>
+            </div>
+
+            <div class="reel-strip" role="list">
+              <button class="rs-item active" data-src="img/cine/flag.mp4" data-name="Waving flag" role="listitem"><img src="img/cine/flag.webp" alt="" loading="lazy"><span>01 · Flag</span></button>
+              <button class="rs-item" data-src="img/cine/building.mp4" data-name="Heritage building" role="listitem"><img src="img/cine/building.webp" alt="" loading="lazy"><span>02 · Building</span></button>
+              <button class="rs-item" data-src="img/cine/church.mp4" data-name="Church at night" role="listitem"><img src="img/cine/church.webp" alt="" loading="lazy"><span>03 · Church</span></button>
+              <button class="rs-item" data-src="img/cine/grass.mp4" data-name="Ground-level grass" role="listitem"><img src="img/cine/grass.webp" alt="" loading="lazy"><span>04 · Grass</span></button>
+              <button class="rs-item" data-src="img/cine/road.mp4" data-name="Tree tunnel road" role="listitem"><img src="img/cine/road.webp" alt="" loading="lazy"><span>05 · Road</span></button>
+              <button class="rs-item" data-src="img/cine/statue.mp4" data-name="Statue in the sun" role="listitem"><img src="img/cine/statue.webp" alt="" loading="lazy"><span>06 · Statue</span></button>
+              <button class="rs-item" data-src="img/cine/leaves.mp4" data-name="Leaves in the light" role="listitem"><img src="img/cine/leaves.webp" alt="" loading="lazy"><span>07 · Leaves</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -477,6 +509,7 @@
   <script src="js/music.js?v=2"></script>
   <script src="js/gallery.js?v=4"></script>
   <script src="js/trips.js?v=4"></script>
-  <script src="js/hobbies.js?v=2"></script>
+  <script src="js/hobbies.js?v=3"></script>
+  <script src="js/cine.js?v=1"></script>
 </body>
 </html>
