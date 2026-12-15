@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -175,7 +175,7 @@
           <div class="proj-logo"><i class="bi bi-camera-reels-fill"></i></div>
           <div>
             <h3 class="proj-title">E-<span class="text-accent">ksena</span></h3>
-            <p class="proj-full">An AI-powered emergency detection and dispatch system that uses short-form video to send the right first responders, fast.</p>
+            <p class="proj-full">An AI-powered emergency dispatch system for Makati City. Citizens send a short video, AI figures out what kind of emergency it is, and the right responders see it live on their dashboard.</p>
             <div class="proj-tags">
               <span class="proj-tag role"><i class="bi bi-person-badge-fill"></i> My role: Front-end &amp; Unit Tester</span>
               <span class="proj-tag"><i class="bi bi-people-fill"></i> Team ALT_RUN · Asia Pacific College</span>
@@ -199,15 +199,42 @@
         </div>
 
         <h4 class="proj-sub">How it works</h4>
-        <div class="proj-features">
-          <div class="proj-feature"><i class="bi bi-record-circle-fill"></i><h5>One-tap video report</h5><p>Citizens record and send a short video of the emergency from the mobile app.</p></div>
-          <div class="proj-feature"><i class="bi bi-cpu-fill"></i><h5>AI classification</h5><p>A trained model sorts real emergencies from prank reports and tags them as fire, flood or violence.</p></div>
-          <div class="proj-feature"><i class="bi bi-geo-alt-fill"></i><h5>Auto GPS location</h5><p>The reporter's coordinates are shared automatically so help goes to the exact spot.</p></div>
-          <div class="proj-feature"><i class="bi bi-display-fill"></i><h5>Responder dashboard</h5><p>Barangay, police, fire and medical teams see live reports on a map and respond from the web.</p></div>
-          <div class="proj-feature"><i class="bi bi-chat-dots-fill"></i><h5>Works offline</h5><p>SMS reporting and local saving keep it usable even without internet.</p></div>
+        <div class="proj-flow">
+          <div class="flow-step"><i class="bi bi-phone-fill"></i><span>Citizen app</span><small>sends video + location</small></div>
+          <i class="bi bi-arrow-right flow-arrow"></i>
+          <div class="flow-step"><i class="bi bi-cpu-fill"></i><span>AI analysis</span><small>detects the service needed</small></div>
+          <i class="bi bi-arrow-right flow-arrow"></i>
+          <div class="flow-step"><i class="bi bi-database-fill-gear"></i><span>Auto report</span><small>database trigger creates it</small></div>
+          <i class="bi bi-arrow-right flow-arrow"></i>
+          <div class="flow-step hot"><i class="bi bi-display-fill"></i><span>Responder dashboard</span><small>Match → Accept → Done</small></div>
         </div>
 
-        <h4 class="proj-sub">Screens</h4>
+        <div class="proj-roles">
+          <span class="role-chip fire"><i class="bi bi-fire"></i> Firefighters · fire</span>
+          <span class="role-chip med"><i class="bi bi-heart-pulse-fill"></i> Medics · medical &amp; accidents</span>
+          <span class="role-chip pol"><i class="bi bi-shield-fill"></i> Police · police &amp; violence</span>
+        </div>
+
+        <h4 class="proj-sub">Responder dashboard features</h4>
+        <div class="proj-features">
+          <div class="proj-feature"><i class="bi bi-map-fill"></i><h5>Live dispatch map</h5><p>Markers for waiting and active calls, live traffic, and a driving route from the responder's GPS with distance and ETA.</p></div>
+          <div class="proj-feature"><i class="bi bi-intersect"></i><h5>Duplicate grouping</h5><p>Same type, within 150 m and 30 minutes, becomes one card, so accepting it answers every caller at once.</p></div>
+          <div class="proj-feature"><i class="bi bi-lightning-charge-fill"></i><h5>Realtime updates</h5><p>The screen refreshes the moment any report changes, with no reloading needed.</p></div>
+          <div class="proj-feature"><i class="bi bi-arrow-left-right"></i><h5>Reassign calls</h5><p>A call sent to the wrong service can be handed over and moves to their dashboard.</p></div>
+          <div class="proj-feature"><i class="bi bi-telephone-inbound-fill"></i><h5>Phone call intake</h5><p>Log calls that come in by phone: type, a spot tapped on the map, number and message.</p></div>
+        </div>
+
+        <div class="proj-security">
+          <h4 class="proj-sub"><i class="bi bi-shield-lock-fill"></i> Built secure</h4>
+          <ul>
+            <li>Row Level Security, so emergency records can't be deleted from the app</li>
+            <li>Append-only audit log of every status change and reassignment</li>
+            <li>Admin access granted manually, never from sign-up</li>
+            <li>Strong password rules, plus re-login before changing a password</li>
+          </ul>
+        </div>
+
+        <h4 class="proj-sub">Design wireframes</h4>
         <div class="proj-gallery">
           <div class="proj-phones">
             <figure><img src="img/eksena/m-login.webp" alt="E-ksena mobile login" loading="lazy"><figcaption>Login</figcaption></figure>
@@ -221,22 +248,19 @@
           </div>
         </div>
 
-        <h4 class="proj-sub">Tech stack <span class="proj-note">(planned)</span></h4>
+        <h4 class="proj-sub">Built with</h4>
         <div class="edu-chips proj-stack">
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt=""> React Native</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt=""> Node.js</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt=""> Django</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt=""> TensorFlow</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt=""> PyTorch</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt=""> PostgreSQL</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firebase/firebase-original.svg" alt=""> Firebase</span>
-              <span><i class="bi bi-geo-alt-fill"></i> Google Maps SDK</span>
-              <span><i class="bi bi-camera-video-fill"></i> WebRTC</span>
-              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt=""> Figma</span>
+          <span><i class="bi bi-phone-vibrate-fill"></i> Expo</span>
+          <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt=""> React Native Web</span>
+          <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt=""> TypeScript</span>
+          <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" alt=""> Supabase</span>
+          <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt=""> PostgreSQL</span>
+          <span><i class="bi bi-geo-alt-fill"></i> Google Maps JS API</span>
+          <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vercel/vercel-original.svg" alt=""> Vercel</span>
         </div>
 
         <div class="proj-footer">
-          <span class="proj-status"><span class="pulse"></span> Status: design &amp; prototyping</span>
+          <span class="proj-status"><span class="pulse"></span> Responder dashboard built · Makati City</span>
           <div class="proj-links">
             <a class="social-pill" href="https://github.com/JcAPC/eksena-webapp/blob/main/docs/MSYADD1/04%20Finals%20Deliverables/PBL-ALT_RUN-E-ksena-Finals-Paper.pdf" target="_blank"><i class="bi bi-file-earmark-text-fill"></i> Read the paper</a>
             <a class="social-pill" href="https://github.com/JcAPC/eksena-webapp/blob/main/docs/MSYADD1/04%20Finals%20Deliverables/PPT-SSYADD-FINALS_ALT_RUN.pdf" target="_blank"><i class="bi bi-easel2-fill"></i> Slides</a>
