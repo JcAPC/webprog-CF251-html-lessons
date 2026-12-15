@@ -855,3 +855,19 @@ footer {
     height: auto;
   }
 }
+
+.edu-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.edu-chips img {
+  width: 18px;
+  height: 18px;
+}
+
+.edu-chips i {
+  color: var(--accent);
+  font-size: 1rem;
+}
