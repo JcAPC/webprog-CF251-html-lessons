@@ -1615,11 +1615,8 @@ footer {
 }
 
 .drive {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 2rem;
-  align-items: center;
-  margin-bottom: 2.5rem;
+  max-width: 760px;
+  margin-bottom: 2rem;
 }
 
 .drive-kicker {
