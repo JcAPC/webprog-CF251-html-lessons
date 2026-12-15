@@ -1,6 +1,6 @@
 // Mini music player: plays a YouTube video's audio with custom controls.
 // To change the song, paste the YouTube video ID (the part after "v=") below.
-const YT_VIDEO_ID = "PASTE_VIDEO_ID_HERE";
+const YT_VIDEO_ID = "MyO6o0vs3To";
 
 let ytPlayer = null;
 let ytReady = false;
