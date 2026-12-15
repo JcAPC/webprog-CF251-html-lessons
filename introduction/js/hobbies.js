@@ -20,3 +20,18 @@
     t.addEventListener("click", function () { open(t.dataset.hobby); });
   });
 })();
+
+// Biking photos open in the full-screen viewer
+(function () {
+  const lightbox = document.getElementById("eg-lightbox");
+  if (!lightbox) return;
+  const lightImg = lightbox.querySelector("img");
+  document.querySelectorAll(".bike-mosaic img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      lightImg.src = img.src;
+      lightImg.alt = img.alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+  });
+})();

@@ -2215,3 +2215,157 @@ button.hobby-chip {
 .game-slides .ts-img {
   object-fit: contain;
 }
+
+/* Biking */
+.bike {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.bike-kicker { color: #4ade80; }
+.bike-accent { color: #4ade80; }
+
+.bike-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.bike-timeline::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(74, 222, 128, 0.2), #4ade80);
+}
+
+.bike-timeline li {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.55rem 0;
+}
+
+.bt-dot {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: #0b0b0b;
+  border: 3px solid #4ade80;
+  z-index: 1;
+}
+
+.bike-timeline li.now .bt-dot {
+  background: #4ade80;
+  box-shadow: 0 0 0 5px rgba(74, 222, 128, 0.2), 0 0 16px rgba(74, 222, 128, 0.6);
+}
+
+.bike-timeline b {
+  display: block;
+  color: #fff;
+}
+
+.bike-timeline small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bike-mosaic {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-rows: 210px 210px;
+  gap: 0.7rem;
+}
+
+.bm-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: #0b0b0b;
+}
+
+.bm-video {
+  grid-row: span 2;
+  border-color: rgba(74, 222, 128, 0.4);
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.15);
+}
+
+.bm-item img,
+.bm-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.bm-item img {
+  cursor: zoom-in;
+}
+
+.bm-item:hover img,
+.bm-item:hover video {
+  transform: scale(1.07);
+}
+
+.bm-item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.6rem 0.75rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  pointer-events: none;
+  transform: translateY(6px);
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.bm-item:hover figcaption {
+  transform: none;
+  opacity: 1;
+}
+
+.bm-video figcaption i {
+  color: #4ade80;
+}
+
+/* stagger the tiles in when the tab opens */
+.hobby-panel.active .bm-item {
+  animation: tile-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hobby-panel.active .bm-item:nth-child(2) { animation-delay: 0.08s; }
+.hobby-panel.active .bm-item:nth-child(3) { animation-delay: 0.16s; }
+.hobby-panel.active .bm-item:nth-child(4) { animation-delay: 0.24s; }
+.hobby-panel.active .bm-item:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 991.98px) {
+  .bike { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+  .bike-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 320px 170px 170px;
+  }
+  .bm-video { grid-row: auto; grid-column: span 2; }
+}
