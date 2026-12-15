@@ -178,24 +178,38 @@ footer {
   min-width: 0;
 }
 
-/* Hero photo: cutout of me and my car */
+/* Hero photo: cutout of me and my car, cropped with a soft bottom fade */
 .hero-photo {
   margin-bottom: -3rem;
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-photo-frame {
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 620 / 400;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to top, transparent 0%, rgba(0,0,0,0.35) 22%, #000 55%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to top, transparent 0%, rgba(0,0,0,0.35) 22%, #000 55%),
+    linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .hero-photo img {
+  display: block;
   width: 100%;
-  max-width: 600px;
   height: auto;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 90, 31, 0.3));
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 9%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 9%);
-  transition: transform 0.3s ease;
+  transition: transform 0.6s ease;
+  transform-origin: top center;
 }
 
-.hero-photo img:hover {
-  transform: translateY(-6px);
+.hero-photo-frame:hover img {
+  transform: scale(1.03);
 }
 
 @media (max-width: 991.98px) {
