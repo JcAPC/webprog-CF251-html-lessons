@@ -215,3 +215,99 @@ footer {
 @media (max-width: 991.98px) {
   .hero-photo { text-align: center; }
 }
+
+/* About Me */
+.about-card {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(255, 90, 31, 0.12), transparent 40%),
+    var(--surface);
+}
+
+.about-name {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+
+.about-sub {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.about-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.fact:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.fact-wide {
+  grid-column: 1 / -1;
+}
+
+.fact small {
+  display: block;
+  color: var(--accent-soft);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15rem;
+}
+
+.fact-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: rgba(255, 90, 31, 0.15);
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+@media (max-width: 575.98px) {
+  .fact-grid { grid-template-columns: 1fr; }
+}
