@@ -2205,3 +2205,13 @@ button.hobby-chip {
   color: var(--muted);
   margin: 0;
 }
+
+/* lobby screenshots come in different shapes: show them whole */
+.game-slides {
+  aspect-ratio: 16 / 9;
+  background: #050505;
+}
+
+.game-slides .ts-img {
+  object-fit: contain;
+}
