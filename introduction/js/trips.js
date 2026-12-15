@@ -24,7 +24,7 @@
     });
 
     box.addEventListener("click", function () {
-      if (!lightbox) return;
+      if (!lightbox || imgs[i].tagName === "VIDEO") return;
       lightImg.src = imgs[i].src;
       lightImg.alt = imgs[i].alt;
       lightbox.classList.add("open");
