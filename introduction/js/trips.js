@@ -1,6 +1,7 @@
 // Road trip cards: auto crossfade slideshow + click to open full screen
 (function () {
   const lightbox = document.getElementById("eg-lightbox");
+  if (lightbox && lightbox.parentElement !== document.body) document.body.appendChild(lightbox);
   const lightImg = lightbox ? lightbox.querySelector("img") : null;
 
   document.querySelectorAll(".trip-slides").forEach(function (box) {

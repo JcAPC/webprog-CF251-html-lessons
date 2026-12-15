@@ -1,5 +1,10 @@
 // E-ksena gallery: 3D coverflow with autoplay, swipe, keyboard and lightbox
 (function () {
+  // Keep the full-screen viewer directly under <body>. Inside a card it broke:
+  // the card's hover lift (transform) made the fixed overlay jump and flicker.
+  const lb = document.getElementById("eg-lightbox");
+  if (lb && lb.parentElement !== document.body) document.body.appendChild(lb);
+
   const root = document.getElementById("eksena-gallery");
   if (!root) return;
 
