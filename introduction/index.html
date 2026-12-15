@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=18">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -234,18 +234,34 @@
           </ul>
         </div>
 
-        <h4 class="proj-sub">Design wireframes</h4>
-        <div class="proj-gallery">
-          <div class="proj-phones">
-            <figure><img src="img/eksena/m-login.webp" alt="E-ksena mobile login" loading="lazy"><figcaption>Login</figcaption></figure>
-            <figure><img src="img/eksena/m-home.webp" alt="E-ksena mobile home with map" loading="lazy"><figcaption>Home</figcaption></figure>
-            <figure><img src="img/eksena/m-record.webp" alt="E-ksena emergency camera" loading="lazy"><figcaption>Record</figcaption></figure>
-            <figure><img src="img/eksena/m-sent.webp" alt="E-ksena report sent" loading="lazy"><figcaption>Report sent</figcaption></figure>
+        <h4 class="proj-sub">Gallery</h4>
+        <div class="eg" id="eksena-gallery">
+          <div class="eg-tabs" role="tablist">
+            <button class="eg-tab active" data-set="live" role="tab"><i class="bi bi-broadcast"></i> Live app</button>
+            <button class="eg-tab" data-set="wire" role="tab"><i class="bi bi-vector-pen"></i> Design wireframes</button>
           </div>
-          <div class="proj-web">
-            <figure><img src="img/eksena/web-report.webp" alt="Responder dashboard showing a flood report on the map" loading="lazy"><figcaption>Responder dashboard · live report</figcaption></figure>
-            <figure><img src="img/eksena/web-timeline.webp" alt="Responder dashboard fire report timeline" loading="lazy"><figcaption>Fire reports timeline</figcaption></figure>
+          <div class="eg-stage">
+            <button class="eg-nav prev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
+            <img id="eg-main" src="img/eksena/live-dashboard.webp" alt="Responder dashboard: a medical emergency with the caller's video, route and ETA">
+            <button class="eg-nav next" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+            <span class="eg-zoom"><i class="bi bi-arrows-fullscreen"></i> Click to enlarge</span>
           </div>
+          <p class="eg-cap" id="eg-cap">Responder dashboard: a medical emergency with the caller's video, route and ETA</p>
+          <div class="eg-thumbs">
+            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-dashboard.webp" data-cap="Responder dashboard: a medical emergency with the caller's video, route and ETA" aria-label="Responder dashboard: a medical emergency with the caller's video, route and ETA"><img src="img/eksena/live-dashboard.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-field.webp" data-cap="Field testing the dashboard with a medic" aria-label="Field testing the dashboard with a medic"><img src="img/eksena/live-field.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-mobile.webp" data-cap="Citizen app: live distance to the responder" aria-label="Citizen app: live distance to the responder"><img src="img/eksena/live-mobile.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-login.webp" data-cap="Wireframe: mobile login" aria-label="Wireframe: mobile login"><img src="img/eksena/m-login.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-home.webp" data-cap="Wireframe: mobile home" aria-label="Wireframe: mobile home"><img src="img/eksena/m-home.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-record.webp" data-cap="Wireframe: emergency camera" aria-label="Wireframe: emergency camera"><img src="img/eksena/m-record.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-sent.webp" data-cap="Wireframe: report sent" aria-label="Wireframe: report sent"><img src="img/eksena/m-sent.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/web-report.webp" data-cap="Wireframe: responder live report" aria-label="Wireframe: responder live report"><img src="img/eksena/web-report.webp" alt="" loading="lazy"></button>
+            <button class="eg-thumb" data-set="wire" data-src="img/eksena/web-timeline.webp" data-cap="Wireframe: fire reports timeline" aria-label="Wireframe: fire reports timeline"><img src="img/eksena/web-timeline.webp" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="eg-lightbox" id="eg-lightbox" aria-hidden="true">
+          <button class="eg-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+          <img src="" alt="">
         </div>
 
         <h4 class="proj-sub">Built with</h4>
@@ -341,5 +357,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/music.js?v=2"></script>
+  <script src="js/gallery.js?v=1"></script>
 </body>
 </html>
