@@ -1254,156 +1254,254 @@ footer {
   .proj-security ul { grid-template-columns: 1fr; }
 }
 
-/* E-ksena gallery */
-.eg {
-  margin-bottom: 2rem;
-}
-
-.eg-tabs {
-  display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  margin-bottom: 1rem;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.eg-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 1rem;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.eg-tab:hover {
-  color: #f2f2f2;
-}
-
-.eg-tab.active {
-  background: var(--accent);
-  color: #fff;
-}
-
-.eg-stage {
+/* E-ksena gallery: 3D coverflow */
+.cf {
   position: relative;
-  height: 480px;
-  display: grid;
-  place-items: center;
+  height: 500px;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 90, 31, 0.08), transparent 70%),
-    #0d0d0d;
   border: 1px solid var(--line);
-  border-radius: 1.1rem;
+  border-radius: 1.4rem;
+  background: #080808;
+  perspective: 1400px;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-#eg-main {
+/* blurred copy of the current photo glowing behind everything */
+.cf-ambient {
+  position: absolute;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(60px) saturate(1.6) brightness(0.45);
+  transform: scale(1.1);
+  transition: background-image 0.8s ease;
+}
+
+.cf::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  object-fit: contain;
-  cursor: zoom-in;
-  transition: opacity 0.15s ease, transform 0.3s ease;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(to top, rgba(255, 90, 31, 0.12), transparent 30%);
 }
 
-#eg-main.fade {
-  opacity: 0;
+.cf-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
 }
 
-.eg-nav {
+.cf-slide {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: rgba(10, 10, 10, 0.75);
-  color: #fff;
-  font-size: 1.1rem;
+  left: 50%;
+  margin: 0;
+  width: min(64%, 760px);
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
+  will-change: transform;
 }
 
-.eg-nav:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.eg-nav.prev { left: 14px; }
-.eg-nav.next { right: 14px; }
-
-.eg-zoom {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(10, 10, 10, 0.7);
-  font-size: 0.7rem;
-  color: #d0d0d0;
+.cf-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
+  -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, 0.12));
   pointer-events: none;
 }
 
-.eg-cap {
-  margin: 0.7rem 0 0.9rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: #d0d0d0;
+.cf-slide.active img {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 90, 31, 0.45), 0 0 50px rgba(255, 90, 31, 0.25);
+  animation: cf-float 6s ease-in-out infinite;
+  cursor: zoom-in;
 }
 
-.eg-thumbs {
+@keyframes cf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.cf-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cf-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.cf-nav.prev { left: 18px; }
+.cf-nav.next { right: 18px; }
+
+.cf-hud {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  z-index: 200;
   display: flex;
-  gap: 0.6rem;
-  overflow-x: auto;
-  padding-bottom: 0.3rem;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
 }
 
-.eg-thumb {
+.cf-tag {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(255, 90, 31, 0.18);
+  border: 1px solid rgba(255, 90, 31, 0.5);
+  color: var(--accent-soft);
+  backdrop-filter: blur(8px);
+}
+
+.cf-tag[data-kind="Wireframe"] {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
+.cf-tag[data-kind="Field test"] {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+.cf-count {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-count b {
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.cf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cf-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(to right, #ff8a4c, var(--accent));
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.cf-cap {
+  margin: 1rem 0 0.8rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e6e6e6;
+}
+
+.cf-cap.in {
+  animation: cf-cap-in 0.6s ease both;
+}
+
+@keyframes cf-cap-in {
+  from { opacity: 0; transform: translateY(8px); letter-spacing: 0.04em; }
+  to { opacity: 1; transform: none; letter-spacing: normal; }
+}
+
+.cf-thumbs {
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 0.4rem 0.2rem 0.6rem;
+  margin-bottom: 2rem;
+  scrollbar-width: none;
+}
+
+.cf-thumbs::-webkit-scrollbar { display: none; }
+
+.cf-thumb {
   flex: 0 0 auto;
-  width: 96px;
-  height: 68px;
+  width: 78px;
+  height: 54px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: 0.6rem;
   overflow: hidden;
   background: #0d0d0d;
-  opacity: 0.55;
+  opacity: 0.4;
+  filter: grayscale(0.7);
   cursor: pointer;
-  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.eg-thumb img {
+.cf-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.eg-thumb:hover {
-  opacity: 0.9;
-  transform: translateY(-2px);
+.cf-thumb:hover {
+  opacity: 0.85;
+  filter: none;
+  transform: translateY(-3px);
 }
 
-.eg-thumb.active {
+.cf-thumb.active {
   opacity: 1;
+  filter: none;
   border-color: var(--accent);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(255, 90, 31, 0.35);
 }
 
+/* entrance animation when the gallery scrolls into view */
+.cf.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cf.reveal.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* lightbox */
 .eg-lightbox {
   position: fixed;
   inset: 0;
@@ -1411,10 +1509,11 @@ footer {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background: rgba(0, 0, 0, 0.9);
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(6px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s;
+  transition: opacity 0.3s ease, visibility 0.3s;
 }
 
 .eg-lightbox.open {
@@ -1426,7 +1525,13 @@ footer {
   max-width: 100%;
   max-height: 100%;
   border-radius: 0.8rem;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 80px rgba(255, 90, 31, 0.25);
+  transform: scale(0.85);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eg-lightbox.open img {
+  transform: scale(1);
 }
 
 .eg-close {
@@ -1441,10 +1546,23 @@ footer {
   color: #fff;
   font-size: 1.1rem;
   cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.eg-close:hover {
+  transform: rotate(90deg);
 }
 
 @media (max-width: 767.98px) {
-  .eg-stage { height: 340px; }
-  .eg-thumbs { justify-content: flex-start; }
-  .eg-thumb { width: 76px; height: 56px; }
+  .cf { height: 380px; }
+  .cf-slide { width: 72%; height: 76%; }
+  .cf-nav { width: 40px; height: 40px; }
+  .cf-nav.prev { left: 8px; }
+  .cf-nav.next { right: 8px; }
+  .cf-thumbs { justify-content: flex-start; }
+  .cf-thumb { width: 64px; height: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-slide, .cf.reveal, .cf-cap.in, .cf-slide.active img { transition: none; animation: none; }
 }

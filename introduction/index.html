@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=20">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -235,29 +235,38 @@
         </div>
 
         <h4 class="proj-sub">Gallery</h4>
-        <div class="eg" id="eksena-gallery">
-          <div class="eg-tabs" role="tablist">
-            <button class="eg-tab active" data-set="live" role="tab"><i class="bi bi-broadcast"></i> Live app</button>
-            <button class="eg-tab" data-set="wire" role="tab"><i class="bi bi-vector-pen"></i> Design wireframes</button>
+        <div class="cf reveal" id="eksena-gallery" tabindex="0" aria-roledescription="carousel">
+          <div class="cf-ambient" aria-hidden="true"></div>
+          <div class="cf-stage">
+            <figure class="cf-slide" data-tag="Live app" data-cap="Responder dashboard: a medical emergency with the caller's video, route and ETA"><img src="img/eksena/live-dashboard.webp" alt="Responder dashboard: a medical emergency with the caller's video, route and ETA" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Field test" data-cap="Field testing the dashboard with a medic"><img src="img/eksena/live-field.webp" alt="Field testing the dashboard with a medic" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Live app" data-cap="Citizen app: live distance to the responder"><img src="img/eksena/live-mobile.webp" alt="Citizen app: live distance to the responder" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Responder live report on the map"><img src="img/eksena/web-report.webp" alt="Responder live report on the map" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Mobile login"><img src="img/eksena/m-login.webp" alt="Mobile login" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Mobile home"><img src="img/eksena/m-home.webp" alt="Mobile home" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Emergency camera"><img src="img/eksena/m-record.webp" alt="Emergency camera" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Report sent"><img src="img/eksena/m-sent.webp" alt="Report sent" loading="lazy" draggable="false"></figure>
+            <figure class="cf-slide" data-tag="Wireframe" data-cap="Fire reports timeline"><img src="img/eksena/web-timeline.webp" alt="Fire reports timeline" loading="lazy" draggable="false"></figure>
           </div>
-          <div class="eg-stage">
-            <button class="eg-nav prev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
-            <img id="eg-main" src="img/eksena/live-dashboard.webp" alt="Responder dashboard: a medical emergency with the caller's video, route and ETA">
-            <button class="eg-nav next" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
-            <span class="eg-zoom"><i class="bi bi-arrows-fullscreen"></i> Click to enlarge</span>
+          <button class="cf-nav prev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
+          <button class="cf-nav next" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+          <div class="cf-hud">
+            <span class="cf-tag" id="cf-tag">Live app</span>
+            <span class="cf-count"><b id="cf-num">01</b> / 09</span>
           </div>
-          <p class="eg-cap" id="eg-cap">Responder dashboard: a medical emergency with the caller's video, route and ETA</p>
-          <div class="eg-thumbs">
-            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-dashboard.webp" data-cap="Responder dashboard: a medical emergency with the caller's video, route and ETA" aria-label="Responder dashboard: a medical emergency with the caller's video, route and ETA"><img src="img/eksena/live-dashboard.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-field.webp" data-cap="Field testing the dashboard with a medic" aria-label="Field testing the dashboard with a medic"><img src="img/eksena/live-field.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="live" data-src="img/eksena/live-mobile.webp" data-cap="Citizen app: live distance to the responder" aria-label="Citizen app: live distance to the responder"><img src="img/eksena/live-mobile.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-login.webp" data-cap="Wireframe: mobile login" aria-label="Wireframe: mobile login"><img src="img/eksena/m-login.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-home.webp" data-cap="Wireframe: mobile home" aria-label="Wireframe: mobile home"><img src="img/eksena/m-home.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-record.webp" data-cap="Wireframe: emergency camera" aria-label="Wireframe: emergency camera"><img src="img/eksena/m-record.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/m-sent.webp" data-cap="Wireframe: report sent" aria-label="Wireframe: report sent"><img src="img/eksena/m-sent.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/web-report.webp" data-cap="Wireframe: responder live report" aria-label="Wireframe: responder live report"><img src="img/eksena/web-report.webp" alt="" loading="lazy"></button>
-            <button class="eg-thumb" data-set="wire" data-src="img/eksena/web-timeline.webp" data-cap="Wireframe: fire reports timeline" aria-label="Wireframe: fire reports timeline"><img src="img/eksena/web-timeline.webp" alt="" loading="lazy"></button>
-          </div>
+          <div class="cf-progress"><span id="cf-bar"></span></div>
+        </div>
+        <p class="cf-cap" id="cf-cap">Responder dashboard: a medical emergency with the caller's video, route and ETA</p>
+        <div class="cf-thumbs">
+            <button class="cf-thumb" aria-label="Show photo 1"><img src="img/eksena/live-dashboard.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 2"><img src="img/eksena/live-field.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 3"><img src="img/eksena/live-mobile.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 4"><img src="img/eksena/web-report.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 5"><img src="img/eksena/m-login.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 6"><img src="img/eksena/m-home.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 7"><img src="img/eksena/m-record.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 8"><img src="img/eksena/m-sent.webp" alt="" loading="lazy"></button>
+            <button class="cf-thumb" aria-label="Show photo 9"><img src="img/eksena/web-timeline.webp" alt="" loading="lazy"></button>
         </div>
         <div class="eg-lightbox" id="eg-lightbox" aria-hidden="true">
           <button class="eg-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
@@ -357,6 +366,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/music.js?v=2"></script>
-  <script src="js/gallery.js?v=1"></script>
+  <script src="js/gallery.js?v=2"></script>
 </body>
 </html>
