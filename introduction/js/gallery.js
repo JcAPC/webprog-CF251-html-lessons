@@ -51,8 +51,12 @@
     tag.dataset.kind = s.dataset.tag;
     num.textContent = String(index + 1).padStart(2, "0");
     thumbs.forEach(function (t, k) { t.classList.toggle("active", k === index); });
+    // scroll only the thumbnail strip sideways, never the page
     const at = thumbs[index];
-    if (at) at.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    const strip = at ? at.parentElement : null;
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({ left: at.offsetLeft - (strip.clientWidth - at.offsetWidth) / 2, behavior: "smooth" });
+    }
     restart();
   }
 
@@ -90,7 +94,8 @@
   root.querySelector(".cf-nav.next").addEventListener("click", function () { go(index + 1); });
 
   root.addEventListener("mouseenter", function () { pause(true); });
-  root.addEventListener("mouseleave", function () { pause(false); });
+  let onScreen = false;
+  root.addEventListener("mouseleave", function () { pause(!onScreen); });
 
   // swipe / drag
   let startX = null;
@@ -126,11 +131,13 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) root.classList.add("shown");
-        if (!root.matches(":hover")) pause(!en.isIntersecting);
+        onScreen = en.isIntersecting;
+        if (onScreen) root.classList.add("shown");
+        if (!root.matches(":hover")) pause(!onScreen);
       });
     }, { threshold: 0.3 }).observe(root);
   } else {
+    onScreen = true;
     root.classList.add("shown");
   }
 
