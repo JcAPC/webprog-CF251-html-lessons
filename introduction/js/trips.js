@@ -16,7 +16,7 @@
       dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
     }
 
-    function start() { stop(); timer = setInterval(function () { show(i + 1); }, wait); }
+    function start() { stop(); if (imgs.length < 2) return; timer = setInterval(function () { show(i + 1); }, wait); }
     function stop() { clearInterval(timer); }
 
     dots.forEach(function (d, k) {
