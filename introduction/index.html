@@ -8,7 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=15">
   <style>
     body, h1, h2, .navbar-brand { font-family: "Poppins", system-ui, sans-serif; }
     .hero-btns .btn { border-radius: 999px; }
@@ -145,7 +145,7 @@
             <span class="edu-dot"><i class="bi bi-code-slash"></i></span>
             <div class="edu-item">
               <span class="edu-badge exp"><i class="bi bi-briefcase-fill"></i> IT Experience</span>
-              <small>Web Developer</small>
+              <small>Front-end &amp; Unit Tester</small>
               <h3>Project: E-ksena</h3>
               <p class="edu-place"><a href="#projects">See my projects <i class="bi bi-arrow-right"></i></a></p>
             </div>
@@ -167,16 +167,83 @@
       </div>
     </section>
 
-    <section id="projects" class="card shadow-sm mb-4">
-      <div class="card-body p-4">
+    <section id="projects" class="card shadow-sm mb-4 proj-card">
+      <div class="card-body p-4 p-lg-5">
         <h2 class="section-title">Projects</h2>
-        <div class="info-tile">
-          <h3 class="h5 mb-1">E-ksena</h3>
-          <p class="mb-2">Role: Web Developer</p>
-          <span class="badge rounded-pill project-tag">HTML</span>
-          <span class="badge rounded-pill project-tag">CSS</span>
-          <span class="badge rounded-pill project-tag">Web Development</span>
+
+        <div class="proj-head">
+          <div class="proj-logo"><i class="bi bi-camera-reels-fill"></i></div>
+          <div>
+            <h3 class="proj-title">E-<span class="text-accent">ksena</span></h3>
+            <p class="proj-full">An AI-powered emergency detection and dispatch system that uses short-form video to send the right first responders, fast.</p>
+            <div class="proj-tags">
+              <span class="proj-tag role"><i class="bi bi-person-badge-fill"></i> My role: Front-end &amp; Unit Tester</span>
+              <span class="proj-tag"><i class="bi bi-people-fill"></i> Team ALT_RUN · Asia Pacific College</span>
+              <span class="proj-tag sdg">SDG 3 · Good Health</span>
+              <span class="proj-tag sdg">SDG 11 · Safer Cities</span>
+            </div>
+          </div>
         </div>
+
+        <div class="proj-problem">
+          <div class="proj-stat">
+            <span class="num">15–30<small>min</small></span>
+            <span class="lbl">average EMS response time in the Philippines</span>
+          </div>
+          <div class="proj-vs">vs</div>
+          <div class="proj-stat goal">
+            <span class="num">8<small>min</small></span>
+            <span class="lbl">international standard</span>
+          </div>
+          <p class="proj-problem-text">Emergency hotlines are slow, manual and give responders no visual context. E-ksena lets a citizen report an emergency with <strong>one tap of a video button</strong>, so responders see what's happening and where, right away.</p>
+        </div>
+
+        <h4 class="proj-sub">How it works</h4>
+        <div class="proj-features">
+          <div class="proj-feature"><i class="bi bi-record-circle-fill"></i><h5>One-tap video report</h5><p>Citizens record and send a short video of the emergency from the mobile app.</p></div>
+          <div class="proj-feature"><i class="bi bi-cpu-fill"></i><h5>AI classification</h5><p>A trained model sorts real emergencies from prank reports and tags them as fire, flood or violence.</p></div>
+          <div class="proj-feature"><i class="bi bi-geo-alt-fill"></i><h5>Auto GPS location</h5><p>The reporter's coordinates are shared automatically so help goes to the exact spot.</p></div>
+          <div class="proj-feature"><i class="bi bi-display-fill"></i><h5>Responder dashboard</h5><p>Barangay, police, fire and medical teams see live reports on a map and respond from the web.</p></div>
+          <div class="proj-feature"><i class="bi bi-chat-dots-fill"></i><h5>Works offline</h5><p>SMS reporting and local saving keep it usable even without internet.</p></div>
+        </div>
+
+        <h4 class="proj-sub">Screens</h4>
+        <div class="proj-gallery">
+          <div class="proj-phones">
+            <figure><img src="img/eksena/m-login.webp" alt="E-ksena mobile login" loading="lazy"><figcaption>Login</figcaption></figure>
+            <figure><img src="img/eksena/m-home.webp" alt="E-ksena mobile home with map" loading="lazy"><figcaption>Home</figcaption></figure>
+            <figure><img src="img/eksena/m-record.webp" alt="E-ksena emergency camera" loading="lazy"><figcaption>Record</figcaption></figure>
+            <figure><img src="img/eksena/m-sent.webp" alt="E-ksena report sent" loading="lazy"><figcaption>Report sent</figcaption></figure>
+          </div>
+          <div class="proj-web">
+            <figure><img src="img/eksena/web-report.webp" alt="Responder dashboard showing a flood report on the map" loading="lazy"><figcaption>Responder dashboard · live report</figcaption></figure>
+            <figure><img src="img/eksena/web-timeline.webp" alt="Responder dashboard fire report timeline" loading="lazy"><figcaption>Fire reports timeline</figcaption></figure>
+          </div>
+        </div>
+
+        <h4 class="proj-sub">Tech stack <span class="proj-note">(planned)</span></h4>
+        <div class="edu-chips proj-stack">
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt=""> React Native</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt=""> Node.js</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/django/django-plain.svg" alt=""> Django</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/tensorflow/tensorflow-original.svg" alt=""> TensorFlow</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytorch/pytorch-original.svg" alt=""> PyTorch</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt=""> PostgreSQL</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firebase/firebase-original.svg" alt=""> Firebase</span>
+              <span><i class="bi bi-geo-alt-fill"></i> Google Maps SDK</span>
+              <span><i class="bi bi-camera-video-fill"></i> WebRTC</span>
+              <span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt=""> Figma</span>
+        </div>
+
+        <div class="proj-footer">
+          <span class="proj-status"><span class="pulse"></span> Status: design &amp; prototyping</span>
+          <div class="proj-links">
+            <a class="social-pill" href="https://github.com/JcAPC/eksena-webapp/blob/main/docs/MSYADD1/04%20Finals%20Deliverables/PBL-ALT_RUN-E-ksena-Finals-Paper.pdf" target="_blank"><i class="bi bi-file-earmark-text-fill"></i> Read the paper</a>
+            <a class="social-pill" href="https://github.com/JcAPC/eksena-webapp/blob/main/docs/MSYADD1/04%20Finals%20Deliverables/PPT-SSYADD-FINALS_ALT_RUN.pdf" target="_blank"><i class="bi bi-easel2-fill"></i> Slides</a>
+            <a class="social-pill" href="https://github.com/JcAPC/eksena-webapp" target="_blank"><i class="bi bi-github"></i> GitHub</a>
+          </div>
+        </div>
+        <p class="proj-team">Built with Paul Brian Sumilhig (Team Leader), Peter Arquines Jr. (Backend &amp; Security) and Lance Benedict Onnagan (Cloud &amp; Front-end).</p>
       </div>
     </section>
 
