@@ -2910,3 +2910,13 @@ button.hobby-chip {
   .sdg-name { font-size: 0.56rem; max-width: 80%; }
   .sdg-tile i { font-size: 1.6rem; }
 }
+
+/* gentle nudge on the play button while the browser is waiting for a first tap */
+.nav-player.needs-tap .mp-play {
+  animation: tap-hint 1.6s ease-in-out infinite;
+}
+
+@keyframes tap-hint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.6); transform: scale(1); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 90, 31, 0); transform: scale(1.08); }
+}
