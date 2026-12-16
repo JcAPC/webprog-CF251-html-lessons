@@ -2844,3 +2844,69 @@ button.hobby-chip {
 @media (max-width: 479.98px) {
   .proj-features { grid-template-columns: 1fr; }
 }
+
+/* SDG tiles in the E-ksena header */
+.proj-head > div:nth-child(2) {
+  flex: 1;
+}
+
+.sdg-tiles {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.sdg-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 120px;
+  height: 120px;
+  padding: 0.6rem 0.65rem;
+  border-radius: 0.6rem;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sdg-tile:hover {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.sdg-3  { background: #4c9f38; }
+.sdg-11 { background: #fd9d24; }
+
+.sdg-num {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sdg-name {
+  margin-top: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.sdg-tile i {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.3rem;
+  font-size: 2.3rem;
+  opacity: 0.95;
+}
+
+@media (max-width: 991.98px) {
+  .proj-head { flex-wrap: wrap; }
+  .sdg-tiles { width: 100%; }
+}
+
+@media (max-width: 575.98px) {
+  .sdg-tile { width: 110px; height: 110px; }
+  .sdg-name { font-size: 0.56rem; max-width: 80%; }
+  .sdg-tile i { font-size: 1.6rem; }
+}
