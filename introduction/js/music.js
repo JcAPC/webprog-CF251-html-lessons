@@ -4,6 +4,36 @@ const YT_VIDEO_ID = "MyO6o0vs3To";
 
 let ytPlayer = null;
 let ytReady = false;
+
+// Fades: the song fades in when it starts, fades out when paused,
+// and fades out/in around the loop point. FADE = seconds of each fade.
+const FADE = 2;
+let fadeMul = 1;      // 0..1, animated on play/pause
+let fadeAnim = null;
+let ticker = null;
+
+function animateFade(to, ms, done) {
+  cancelAnimationFrame(fadeAnim);
+  const from = fadeMul;
+  const start = performance.now();
+  function step(now) {
+    const k = Math.min(1, (now - start) / ms);
+    fadeMul = from + (to - from) * k;
+    applyVolume();
+    if (k < 1) fadeAnim = requestAnimationFrame(step);
+    else if (done) done();
+  }
+  fadeAnim = requestAnimationFrame(step);
+}
+
+function applyVolume() {
+  if (!ytReady) return;
+  let edge = 1;
+  const t = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+  const d = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+  if (d > FADE * 2) edge = Math.max(0, Math.min(1, t / FADE, (d - t) / FADE));
+  ytPlayer.setVolume(Math.round(Number(volume.value) * fadeMul * edge));
+}
 const playerEl = document.getElementById("music-player");
 const playBtn = document.getElementById("mp-play");
 const volume = document.getElementById("mp-volume");
@@ -30,10 +60,13 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: function () {
         ytReady = true;
-        ytPlayer.setVolume(Number(volume.value));
+        ytPlayer.setVolume(0);
       },
       onStateChange: function (e) {
-        setPlayingUI(e.data === YT.PlayerState.PLAYING);
+        const playing = e.data === YT.PlayerState.PLAYING;
+        setPlayingUI(playing);
+        clearInterval(ticker);
+        if (playing) ticker = setInterval(applyVolume, 100);
       }
     }
   });
@@ -42,16 +75,21 @@ function onYouTubeIframeAPIReady() {
 playBtn.addEventListener("click", function () {
   if (!ytReady) return;
   if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
-    ytPlayer.pauseVideo();
+    // fade out, then pause
+    animateFade(0, 1500, function () { ytPlayer.pauseVideo(); });
   } else {
+    // start silent, then fade in
+    fadeMul = 0;
+    ytPlayer.setVolume(0);
     ytPlayer.playVideo();
+    animateFade(1, 2000);
   }
 });
 
 volume.addEventListener("input", function () {
   const v = Number(volume.value);
   updateVolIcon(v);
-  if (ytReady) ytPlayer.setVolume(v);
+  applyVolume();
 });
 
 volIcon.addEventListener("click", function () {

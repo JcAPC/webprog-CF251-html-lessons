@@ -2825,7 +2825,22 @@ button.hobby-chip {
   color: #c4b5fd;
 }
 
+/* phones: put the status tag under the text so the text gets the full width */
 @media (max-width: 575.98px) {
-  .goal { flex-wrap: wrap; }
-  .goal-tag { margin-left: 3.3rem; }
+  .goal {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    column-gap: 0.9rem;
+    row-gap: 0.45rem;
+    align-items: start;
+  }
+  .goal-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .goal:hover { transform: none; }
+}
+
+@media (max-width: 479.98px) {
+  .proj-features { grid-template-columns: 1fr; }
 }
