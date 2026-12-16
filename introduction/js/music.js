@@ -66,7 +66,6 @@ function onYouTubeIframeAPIReady() {
       onStateChange: function (e) {
         const playing = e.data === YT.PlayerState.PLAYING;
         setPlayingUI(playing);
-        if (playing) playerEl.classList.remove("needs-tap");
         clearInterval(ticker);
         if (playing) ticker = setInterval(applyVolume, 100);
       }
@@ -74,47 +73,79 @@ function onYouTubeIframeAPIReady() {
   });
 }
 
-// Autoplay: try to start as soon as the page opens. Most browsers block
-// sound until the visitor interacts, so if that happens the song starts on
-// the visitor's first click, tap or key press anywhere on the page.
+// Autoplay. Browsers only allow sound after the visitor has interacted with
+// the page, but they do allow a MUTED video to autoplay. So:
+//  1. as soon as the player is ready, start the song muted (always allowed)
+//  2. on the visitor's first click / tap / key press anywhere, unmute and fade in
+// If the browser happens to allow sound right away, it simply plays with sound.
 let userPaused = false;
+let wantSound = false;   // set by the first interaction, even if it comes before the player is ready
+let hasSound = false;
 
-function startWithFade() {
+function startMuted() {
   if (!ytReady || userPaused) return;
-  if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) return;
+  ytPlayer.mute();
+  ytPlayer.playVideo();
+}
+
+function turnSoundOn() {
+  if (!ytReady || userPaused || hasSound) return;
+  hasSound = true;
+  playerEl.classList.remove("needs-tap");
   fadeMul = 0;
   ytPlayer.setVolume(0);
-  ytPlayer.playVideo();
+  ytPlayer.unMute();
+  if (ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING) ytPlayer.playVideo();
   animateFade(1, 2000);
 }
 
-function startOnFirstInteraction(e) {
+function onFirstInteraction(e) {
   if (e && playBtn.contains(e.target)) return; // the play button handles itself
   removeInteractionListeners();
-  startWithFade();
+  wantSound = true;
+  turnSoundOn();
 }
 
 function removeInteractionListeners() {
   ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
-    document.removeEventListener(ev, startOnFirstInteraction, true);
+    document.removeEventListener(ev, onFirstInteraction, true);
   });
 }
 
+// listen right away, so a click before the player has loaded still counts
+["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+  document.addEventListener(ev, onFirstInteraction, true);
+});
+playerEl.classList.add("needs-tap");
+
 function tryAutoplay() {
-  startWithFade();
+  if (wantSound) { turnSoundOn(); return; }
+  // try with sound first; if the browser blocks it, fall back to muted autoplay
+  fadeMul = 0;
+  ytPlayer.setVolume(0);
+  ytPlayer.unMute();
+  ytPlayer.playVideo();
   setTimeout(function () {
-    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) return;
-    playerEl.classList.add("needs-tap");
-    ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
-      document.addEventListener(ev, startOnFirstInteraction, true);
-    });
-  }, 1200);
+    if (hasSound) return;
+    if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+      hasSound = true;
+      removeInteractionListeners();
+      playerEl.classList.remove("needs-tap");
+      animateFade(1, 2000);
+    } else {
+      startMuted();
+    }
+  }, 900);
 }
 
 playBtn.addEventListener("click", function () {
   removeInteractionListeners();
   playerEl.classList.remove("needs-tap");
   if (!ytReady) return;
+  if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING && !hasSound) {
+    turnSoundOn();
+    return;
+  }
   if (ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
     // fade out, then pause
     userPaused = true;
@@ -122,8 +153,10 @@ playBtn.addEventListener("click", function () {
   } else {
     // start silent, then fade in
     userPaused = false;
+    hasSound = true;
     fadeMul = 0;
     ytPlayer.setVolume(0);
+    ytPlayer.unMute();
     ytPlayer.playVideo();
     animateFade(1, 2000);
   }
